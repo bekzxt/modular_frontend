@@ -160,6 +160,8 @@ The staff list is sorted by score and filtered on the client; the search field u
 `useDebounce` hook so the list is not filtered on every key press. The other reusable hook is
 `useLocalStorage`, which the settings use.
 
+![Figure 4. Dashboard of the application with ARWU selected](img.png)
+
 The mock server has a small route table with URL parameters and query strings, checks the token,
 validates input (for example satisfaction must be between 0 and 5) and can fail on purpose. One
 detail is important here: Redux Toolkit freezes objects that get into the state, while the mock
