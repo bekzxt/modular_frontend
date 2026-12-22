@@ -5,16 +5,19 @@ import { KPI_COLUMNS } from '../lib/view';
 
 interface StaffRowProps {
   member: StaffSummary;
+  /** position in the whole table; only visible rows are in the DOM, so screen readers need it */
+  rowIndex: number;
   percentile: number;
   selected: boolean;
   onSelect: (id: string) => void;
 }
 
-export const StaffRow = memo(function StaffRow({ member, percentile, selected, onSelect }: StaffRowProps) {
+export const StaffRow = memo(function StaffRow({ member, rowIndex, percentile, selected, onSelect }: StaffRowProps) {
   return (
     <div
       role="row"
       tabIndex={0}
+      aria-rowindex={rowIndex}
       aria-selected={selected}
       className={`staff-row ${selected ? 'active' : ''}`}
       onClick={() => onSelect(member.id)}
