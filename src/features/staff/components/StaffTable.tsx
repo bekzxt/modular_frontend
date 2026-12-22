@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { StaffSummary } from '@/shared/api/types';
 import type { Sort, SortKey } from '../lib/view';
 import { StaffRow } from './StaffRow';
@@ -12,7 +13,7 @@ interface StaffTableProps {
   onSelect: (id: string) => void;
 }
 
-export function StaffTable({ items, percentiles, selectedId, sort, onSort, onSelect }: StaffTableProps) {
+export const StaffTable = memo(function StaffTable({ items, percentiles, selectedId, sort, onSort, onSelect }: StaffTableProps) {
   return (
     <div className="staff-table" role="table" aria-label="Faculty staff" aria-rowcount={items.length + 1}>
       <div className="staff-table-inner">
@@ -32,4 +33,4 @@ export function StaffTable({ items, percentiles, selectedId, sort, onSort, onSel
       </div>
     </div>
   );
-}
+});

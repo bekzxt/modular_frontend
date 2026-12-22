@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import type { StaffSummary } from '@/shared/api/types';
 import { ScoreBar } from '@/shared/ui';
 import { KPI_COLUMNS } from '../lib/view';
@@ -9,7 +10,7 @@ interface StaffRowProps {
   onSelect: (id: string) => void;
 }
 
-export function StaffRow({ member, percentile, selected, onSelect }: StaffRowProps) {
+export const StaffRow = memo(function StaffRow({ member, percentile, selected, onSelect }: StaffRowProps) {
   return (
     <div
       role="row"
@@ -35,4 +36,4 @@ export function StaffRow({ member, percentile, selected, onSelect }: StaffRowPro
       </span>
     </div>
   );
-}
+});

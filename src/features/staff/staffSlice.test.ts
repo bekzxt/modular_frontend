@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { StaffSummary } from '@/shared/api/types';
 import { rankingChanged } from '@/shared/lib/events';
-import { fetchStaff, staffReducer, updateKpi } from './staffSlice';
+import { fetchAssessment, fetchStaff, selectStaffList, staffReducer, updateKpi } from './staffSlice';
 
 const member: StaffSummary = {
   id: 's1',
@@ -48,5 +48,12 @@ describe('staffSlice', () => {
     state = staffReducer(state, fetchStaff.fulfilled([{ ...member, score: 99 }], 'r3', 'qs'));
     expect(state.items[0].score).toBe(50);
     expect(state.status).toBe('idle');
+  });
+
+  it('does not notify the table when only the assessment is loading', () => {
+    const before = loaded();
+    const after = staffReducer(before, fetchAssessment.pending('r4', { memberId: 's1', rankingId: 'qs' }));
+    expect(after).not.toBe(before);
+    expect(selectStaffList({ staff: after })).toBe(selectStaffList({ staff: before }));
   });
 });

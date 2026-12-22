@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { KPI_COLUMNS, type Sort, type SortKey } from '../lib/view';
 
 interface StaffTableHeaderProps {
@@ -13,7 +14,7 @@ const COLUMNS: { key: SortKey; label: string; numeric?: boolean }[] = [
   { key: 'score', label: 'Score' },
 ];
 
-export function StaffTableHeader({ sort, onSort }: StaffTableHeaderProps) {
+export const StaffTableHeader = memo(function StaffTableHeader({ sort, onSort }: StaffTableHeaderProps) {
   return (
     <div role="row" className="staff-row head">
       {COLUMNS.map((c) => (
@@ -34,4 +35,4 @@ export function StaffTableHeader({ sort, onSort }: StaffTableHeaderProps) {
       </span>
     </div>
   );
-}
+});

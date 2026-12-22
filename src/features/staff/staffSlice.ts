@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSelector, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { KpiKey, StaffAssessment, StaffSummary } from '@/shared/api/types';
 import { type AsyncStatus, toErrorMessage } from '@/shared/lib/async';
 import { kpiUpdated, rankingChanged, userLoggedOut } from '@/shared/lib/events';
@@ -163,3 +163,15 @@ export const { memberSelected } = staffSlice.actions;
 export const staffReducer = staffSlice.reducer;
 
 export const selectStaff = (state: WithStaff) => state.staff;
+
+/** Only what the table needs. The result keeps its reference while these fields do not change. */
+export const selectStaffList = createSelector(
+  [
+    (state: WithStaff) => state.staff.rankingId,
+    (state: WithStaff) => state.staff.items,
+    (state: WithStaff) => state.staff.status,
+    (state: WithStaff) => state.staff.error,
+    (state: WithStaff) => state.staff.selectedId,
+  ],
+  (rankingId, items, status, error, selectedId) => ({ rankingId, items, status, error, selectedId }),
+);
