@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { StaffSummary } from '@/shared/api/types';
 import { averageByPosition, sampleStaff, scoreHistogram } from './analytics';
-import { filterAndSort, percentileOf, scoreStats } from './view';
+import { buildPercentiles, filterAndSort, scoreStats } from './view';
 
 const person = (id: string, name: string, department: string, score: number): StaffSummary => ({
   id,
@@ -40,7 +40,8 @@ describe('staff table data', () => {
   });
 
   it('counts only people with a strictly lower score in the percentile', () => {
-    expect(items.map((m) => percentileOf(m, items))).toEqual([0, 50, 0, 75]);
+    const percentiles = buildPercentiles(items);
+    expect(items.map((m) => percentiles.get(m.id))).toEqual([0, 50, 0, 75]);
   });
 });
 

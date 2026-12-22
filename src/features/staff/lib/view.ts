@@ -49,7 +49,18 @@ export function scoreStats(items: StaffSummary[]) {
   };
 }
 
-/** Share of the staff (in %) with a lower score. */
-export function percentileOf(member: StaffSummary, items: StaffSummary[]): number {
-  return Math.round((items.filter((m) => m.score < member.score).length / items.length) * 100);
+/**
+ * Share of the staff (in %) with a lower score, for every person at once.
+ * One sort instead of comparing everybody with everybody: O(n log n), not O(n²).
+ */
+export function buildPercentiles(items: StaffSummary[]): Map<string, number> {
+  const sorted = [...items].sort((a, b) => a.score - b.score);
+  const percentiles = new Map<string, number>();
+  let lower = 0;
+  sorted.forEach((m, i) => {
+    // people with equal scores get the same percentile
+    if (i > 0 && m.score !== sorted[i - 1].score) lower = i;
+    percentiles.set(m.id, Math.round((lower / sorted.length) * 100));
+  });
+  return percentiles;
 }

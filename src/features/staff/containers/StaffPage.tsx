@@ -9,7 +9,7 @@ import { StaffFilters } from '../components/StaffFilters';
 import { StaffStats } from '../components/StaffStats';
 import { StaffTable } from '../components/StaffTable';
 import { exportStaff } from '../lib/exportStaff';
-import { filterAndSort, scoreStats, type Sort, type SortKey } from '../lib/view';
+import { buildPercentiles, filterAndSort, scoreStats, type Sort, type SortKey } from '../lib/view';
 import { fetchAssessment, fetchStaff, memberSelected, selectStaff, updateKpi } from '../staffSlice';
 
 export function StaffPage() {
@@ -39,6 +39,9 @@ export function StaffPage() {
     () => filterAndSort(state.items, debouncedQuery, department, sort),
     [state.items, department, debouncedQuery, sort],
   );
+
+  const percentiles = useMemo(() => buildPercentiles(state.items), [state.items]);
+  const stats = useMemo(() => scoreStats(visible), [visible]);
 
   const selected = state.items.find((m) => m.id === selectedId);
 
@@ -73,10 +76,10 @@ export function StaffPage() {
         hasData={state.items.length > 0}
         onRetry={() => dispatch(fetchStaff(rankingId))}
       >
-        <StaffStats stats={scoreStats(visible)} />
+        <StaffStats stats={stats} />
         <StaffTable
-          allItems={state.items}
           items={visible}
+          percentiles={percentiles}
           selectedId={selectedId}
           sort={sort}
           onSort={handleSort}
