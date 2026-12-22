@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useDebounce } from '@/shared/hooks/useDebounce';
+import type { AsyncStatus } from '@/shared/lib/async';
 import { useAppDispatch } from '@/shared/lib/hooks';
-import { AsyncView, Button } from '@/shared/ui';
+import { AsyncView, Button, ErrorMessage } from '@/shared/ui';
 import { StaffFilters } from '../components/StaffFilters';
 import { StaffStats } from '../components/StaffStats';
 import { StaffTable } from '../components/StaffTable';
-import { exportStaff } from '../lib/exportStaff';
 import { buildPercentiles, filterAndSort, scoreStats, type Sort, type SortKey } from '../lib/view';
 import { fetchStaff, memberSelected, selectStaffList } from '../staffSlice';
 
@@ -39,14 +39,28 @@ export function StaffTableSection() {
   }, []);
   const handleSelect = useCallback((id: string) => dispatch(memberSelected(id)), [dispatch]);
 
+  // the Excel library is bigger than the rest of the app, so it is loaded on the first click
+  const [exportStatus, setExportStatus] = useState<AsyncStatus>('idle');
+  const handleExport = async () => {
+    setExportStatus('loading');
+    try {
+      const { exportStaff } = await import('../lib/exportStaff');
+      await exportStaff(visible, `faculty-kpi-${rankingId}.xlsx`);
+      setExportStatus('succeeded');
+    } catch {
+      setExportStatus('failed');
+    }
+  };
+
   return (
     <>
       <div className="page-title">
         <h2>Faculty staff</h2>
-        <Button variant="secondary" onClick={() => exportStaff(visible, `faculty-kpi-${rankingId}.xlsx`)}>
-          Export to Excel
+        <Button variant="secondary" disabled={exportStatus === 'loading'} onClick={handleExport}>
+          {exportStatus === 'loading' ? 'Preparing…' : 'Export to Excel'}
         </Button>
       </div>
+      {exportStatus === 'failed' && <ErrorMessage message="Could not export the table" />}
 
       <StaffFilters
         query={query}

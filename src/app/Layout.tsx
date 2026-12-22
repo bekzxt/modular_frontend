@@ -1,9 +1,10 @@
+import { Suspense } from 'react';
 import { useSelector } from 'react-redux';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { logout, selectCurrentUser } from '@/features/auth';
 import { RankingSwitcher } from '@/features/rankings';
 import { useAppDispatch } from '@/shared/lib/hooks';
-import { Button } from '@/shared/ui';
+import { Button, ErrorBoundary, Spinner } from '@/shared/ui';
 
 const NAV = [
   { to: '/', label: 'Dashboard', end: true },
@@ -16,6 +17,7 @@ const NAV = [
 export function Layout() {
   const dispatch = useAppDispatch();
   const user = useSelector(selectCurrentUser);
+  const { pathname } = useLocation();
 
   return (
     <div className="layout">
@@ -44,7 +46,12 @@ export function Layout() {
         </div>
       </header>
       <main>
-        <Outlet />
+        {/* the key resets the error when the user opens another page */}
+        <ErrorBoundary key={pathname}>
+          <Suspense fallback={<Spinner />}>
+            <Outlet />
+          </Suspense>
+        </ErrorBoundary>
       </main>
     </div>
   );
