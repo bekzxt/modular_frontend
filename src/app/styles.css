@@ -664,6 +664,7 @@ main {
 .staff-table-body {
   height: 480px;
   overflow-y: scroll;
+  scrollbar-gutter: stable;
 }
 
 .staff-row {
@@ -683,6 +684,10 @@ main {
   white-space: nowrap;
 }
 
+.staff-row .score-value {
+  width: 40px;
+}
+
 .staff-row:hover,
 .staff-row.active {
   background: var(--bg);
@@ -695,8 +700,9 @@ main {
 .staff-row.head {
   cursor: default;
   background: var(--surface);
-  /* the body has a scrollbar, the header does not */
-  padding-right: 27px;
+  /* the body has a scrollbar: reserve the same space here, zero if the OS uses overlay scrollbars */
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 .staff-row.head button {
