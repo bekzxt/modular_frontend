@@ -3,10 +3,13 @@ import { useSelector } from 'react-redux';
 import type { KpiKey } from '@/shared/api/types';
 import { useDebounce } from '@/shared/hooks/useDebounce';
 import { useAppDispatch } from '@/shared/lib/hooks';
-import { AsyncView, Card, ErrorMessage, Spinner } from '@/shared/ui';
+import { AsyncView, Button, Card, ErrorMessage, Spinner } from '@/shared/ui';
 import { MemberAssessment } from '../components/MemberAssessment';
 import { StaffFilters } from '../components/StaffFilters';
-import { StaffList } from '../components/StaffList';
+import { StaffStats } from '../components/StaffStats';
+import { StaffTable } from '../components/StaffTable';
+import { exportStaff } from '../lib/exportStaff';
+import { filterAndSort, scoreStats, type Sort, type SortKey } from '../lib/view';
 import { fetchAssessment, fetchStaff, memberSelected, selectStaff, updateKpi } from '../staffSlice';
 
 export function StaffPage() {
@@ -16,6 +19,7 @@ export function StaffPage() {
 
   const [query, setQuery] = useState('');
   const [department, setDepartment] = useState('all');
+  const [sort, setSort] = useState<Sort>({ key: 'score', desc: true });
   const debouncedQuery = useDebounce(query, 250);
 
   // status goes back to 'idle' when the ranking changes, so this also handles re-scoring
@@ -31,15 +35,16 @@ export function StaffPage() {
 
   const departments = useMemo(() => [...new Set(state.items.map((m) => m.department))], [state.items]);
 
-  const visible = useMemo(() => {
-    const q = debouncedQuery.trim().toLowerCase();
-    return state.items
-      .filter((m) => department === 'all' || m.department === department)
-      .filter((m) => !q || m.name.toLowerCase().includes(q))
-      .sort((a, b) => b.score - a.score);
-  }, [state.items, department, debouncedQuery]);
+  const visible = useMemo(
+    () => filterAndSort(state.items, debouncedQuery, department, sort),
+    [state.items, department, debouncedQuery, sort],
+  );
 
   const selected = state.items.find((m) => m.id === selectedId);
+
+  const handleSort = (key: SortKey) => {
+    setSort((prev) => ({ key, desc: prev.key === key ? !prev.desc : true }));
+  };
 
   const handleSaveKpi = (key: KpiKey, value: number, previous: number) => {
     if (!selectedId) return;
@@ -47,48 +52,58 @@ export function StaffPage() {
   };
 
   return (
-    <div className="page staff-page">
-      <aside>
+    <div className="page">
+      <div className="page-title">
         <h2>Faculty staff</h2>
-        <StaffFilters
-          query={query}
-          department={department}
-          departments={departments}
-          onQueryChange={setQuery}
-          onDepartmentChange={setDepartment}
-        />
-        <AsyncView
-          status={state.status}
-          error={state.error}
-          hasData={state.items.length > 0}
-          onRetry={() => dispatch(fetchStaff(rankingId))}
-        >
-          <StaffList items={visible} selectedId={selectedId} onSelect={(id) => dispatch(memberSelected(id))} />
-        </AsyncView>
-      </aside>
+        <Button variant="secondary" onClick={() => exportStaff(visible, `faculty-kpi-${rankingId}.xlsx`)}>
+          Export to Excel
+        </Button>
+      </div>
 
-      <section>
-        <Card>
-          {state.saveStatus === 'failed' && <ErrorMessage message={state.saveError} />}
-          {state.saveStatus === 'loading' && <Spinner label="Saving…" />}
-          <AsyncView
-            status={state.detailStatus}
-            error={state.detailError}
-            hasData={state.detail !== null}
-            onRetry={() => selectedId && dispatch(fetchAssessment({ memberId: selectedId, rankingId }))}
-          >
-            {selected && state.detail && (
-              <MemberAssessment
-                member={selected}
-                assessment={state.detail}
-                saving={state.saveStatus === 'loading'}
-                onSaveKpi={handleSaveKpi}
-              />
-            )}
-          </AsyncView>
-          {!selectedId && state.status === 'succeeded' && <p className="muted">Select a faculty member.</p>}
-        </Card>
-      </section>
+      <StaffFilters
+        query={query}
+        department={department}
+        departments={departments}
+        onQueryChange={setQuery}
+        onDepartmentChange={setDepartment}
+      />
+      <AsyncView
+        status={state.status}
+        error={state.error}
+        hasData={state.items.length > 0}
+        onRetry={() => dispatch(fetchStaff(rankingId))}
+      >
+        <StaffStats stats={scoreStats(visible)} />
+        <StaffTable
+          allItems={state.items}
+          items={visible}
+          selectedId={selectedId}
+          sort={sort}
+          onSort={handleSort}
+          onSelect={(id) => dispatch(memberSelected(id))}
+        />
+      </AsyncView>
+
+      <Card>
+        {state.saveStatus === 'failed' && <ErrorMessage message={state.saveError} />}
+        {state.saveStatus === 'loading' && <Spinner label="Saving…" />}
+        <AsyncView
+          status={state.detailStatus}
+          error={state.detailError}
+          hasData={state.detail !== null}
+          onRetry={() => selectedId && dispatch(fetchAssessment({ memberId: selectedId, rankingId }))}
+        >
+          {selected && state.detail && (
+            <MemberAssessment
+              member={selected}
+              assessment={state.detail}
+              saving={state.saveStatus === 'loading'}
+              onSaveKpi={handleSaveKpi}
+            />
+          )}
+        </AsyncView>
+        {!selectedId && state.status === 'succeeded' && <p className="muted">Select a faculty member.</p>}
+      </Card>
     </div>
   );
 }

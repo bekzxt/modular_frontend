@@ -3,7 +3,7 @@ import { LoginPage, RequireAuth } from '@/features/auth';
 import { DashboardPage } from '@/features/dashboard';
 import { MethodologyPage } from '@/features/rankings';
 import { SettingsPage } from '@/features/settings';
-import { StaffPage } from '@/features/staff';
+import { AnalyticsPage, StaffPage } from '@/features/staff';
 import { Layout } from './Layout';
 
 export function App() {
@@ -19,6 +19,7 @@ export function App() {
       >
         <Route index element={<DashboardPage />} />
         <Route path="staff" element={<StaffPage />} />
+        <Route path="analytics" element={<AnalyticsPage />} />
         <Route path="methodology" element={<MethodologyPage />} />
         <Route path="settings" element={<SettingsPage />} />
       </Route>

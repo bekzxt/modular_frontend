@@ -8,6 +8,7 @@ import { Button } from '@/shared/ui';
 const NAV = [
   { to: '/', label: 'Dashboard', end: true },
   { to: '/staff', label: 'Faculty staff' },
+  { to: '/analytics', label: 'Analytics' },
   { to: '/methodology', label: 'Methodology' },
   { to: '/settings', label: 'Settings' },
 ];

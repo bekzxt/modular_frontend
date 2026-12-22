@@ -628,51 +628,91 @@ main {
 
 /* staff */
 
-.staff-page {
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 20px;
-  align-items: start;
-}
-
 .filters {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 12px;
 }
 
-.staff-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+.filters input {
+  flex: 1;
+  min-width: 200px;
 }
 
-.staff-item {
-  width: 100%;
+.staff-stats {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  text-align: left;
-  font: inherit;
-  color: inherit;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.staff-table {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 10px 12px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  font-size: 14px;
+}
+
+.staff-table-inner {
+  min-width: 1080px;
+}
+
+.staff-table-body {
+  height: 480px;
+  overflow-y: scroll;
+}
+
+.staff-row {
+  display: grid;
+  grid-template-columns: 1.5fr 1.4fr 1.4fr repeat(6, 74px) 150px 70px;
+  gap: 8px;
+  align-items: center;
+  height: 40px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
   cursor: pointer;
 }
 
-.staff-item small {
-  display: block;
+.staff-row > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.staff-item.active {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 1px var(--primary);
+.staff-row:hover,
+.staff-row.active {
+  background: var(--bg);
+}
+
+.staff-row.active {
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.staff-row.head {
+  cursor: default;
+  background: var(--surface);
+  /* the body has a scrollbar, the header does not */
+  padding-right: 27px;
+}
+
+.staff-row.head button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .member-head {
@@ -712,9 +752,5 @@ select {
     flex-wrap: wrap;
     height: auto;
     padding: 10px 16px;
-  }
-
-  .staff-page {
-    grid-template-columns: 1fr;
   }
 }

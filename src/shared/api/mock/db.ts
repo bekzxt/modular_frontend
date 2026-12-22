@@ -107,4 +107,58 @@ const staff: FacultyMember[] = [
   member('Aliya Nurpeisova', 'Senior Lecturer', 'Cybersecurity', [3, 4.6, 6, 33, 4.3, 25]),
 ];
 
+// The rest of the staff is generated, so the UI can be tested on a large dataset.
+// The generator is seeded: every run gives the same people, so measurements are comparable.
+const STAFF_COUNT = 5000;
+
+function seededRandom(seed: number) {
+  let state = seed;
+  // mulberry32
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const FIRST_NAMES = [
+  'Aidar', 'Aigul', 'Asel', 'Askar', 'Baurzhan', 'Dana', 'Daniyar', 'Dinara', 'Erlan', 'Gaukhar',
+  'Kairat', 'Kamila', 'Laura', 'Marat', 'Nurzhan', 'Ruslan', 'Samal', 'Sanzhar', 'Togzhan', 'Zarina',
+];
+// surnames that do not change with gender
+const LAST_NAMES = [
+  'Abay', 'Baizhan', 'Dauren', 'Ermek', 'Galym', 'Iskander', 'Kasym', 'Kuanysh', 'Magzhan', 'Mukhtar',
+  'Nurgali', 'Orazbay', 'Rakhym', 'Sabyr', 'Sultan', 'Talgat', 'Tolegen', 'Umirzak', 'Zhanibek', 'Zhumabay',
+];
+const DEPARTMENTS = ['Computer Science', 'Information Systems', 'Mathematics', 'Cybersecurity'];
+// level: typical research activity of the position, 0..1
+const POSITIONS = [
+  { name: 'Professor', level: 0.8 },
+  { name: 'Associate Professor', level: 0.55 },
+  { name: 'Senior Lecturer', level: 0.35 },
+  { name: 'Lecturer', level: 0.18 },
+];
+
+function generateStaff(count: number): FacultyMember[] {
+  const random = seededRandom(2604);
+  const pick = <T,>(list: T[]) => list[Math.floor(random() * list.length)];
+  const round1 = (n: number) => Math.round(n * 10) / 10;
+
+  return Array.from({ length: count }, () => {
+    const position = pick(POSITIONS);
+    const value = (max: number) => position.level * max * (0.4 + random() * 1.1);
+    return member(`${pick(FIRST_NAMES)} ${pick(LAST_NAMES)}`, position.name, pick(DEPARTMENTS), [
+      Math.round(value(8)),
+      round1(value(13)),
+      Math.round(value(20)),
+      Math.min(Math.round(value(50)), 100),
+      round1(3.4 + random() * 1.5),
+      Math.round(value(80)),
+    ]);
+  });
+}
+
+staff.push(...generateStaff(STAFF_COUNT - staff.length));
+
 export const db = { users, rankings, staff };
