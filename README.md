@@ -2,11 +2,14 @@
 
 Frontend prototype for my thesis topic *"Development of an Intelligent System for
 Faculty KPI Assessment Against International Academic Rankings"*. It is also my submission for
-Assignment 1 (modular frontend architecture).
+Assignment 1 (modular frontend architecture) and Assignment 2 (performance optimization).
 
 The app shows how faculty members and departments perform on KPIs that matter for
 QS, THE and ARWU. It tells you how far each KPI is from the benchmark and which KPI to improve
 first to gain the most points in the selected ranking.
+
+Assignment 2 works with 5,000 generated staff records. Git tags: `a2-initial` is the version before
+optimization, `a2-optimized` is the result.
 
 Stack: React 18, TypeScript, Redux Toolkit, React Router 6, Vite, Vitest.
 
@@ -32,6 +35,16 @@ Open http://localhost:5173 and sign in with the demo account:
 | `npm run typecheck` | TypeScript only                          |
 | `npm test`          | unit and integration tests (Vitest)      |
 
+Performance (Assignment 2):
+
+| Command                                                         | What it does                                      |
+| --------------------------------------------------------------- | ------------------------------------------------- |
+| `npm run build:profile && node perf/interactions.mjs dist`      | render time, commits, rendered components         |
+| `npm run build && node perf/loading.mjs dist`                   | Lighthouse metrics                                |
+| `npm run build:analyze`                                         | bundle treemap in `dist/bundle.html`              |
+
+The scripts need Google Chrome; set `CHROME_PATH` if it is not in the default macOS location.
+
 ## Modules
 
 | Module        | What it does                                                                  |
@@ -39,7 +52,7 @@ Open http://localhost:5173 and sign in with the demo account:
 | **auth**      | login, session restore after reload, logout, route guard                     |
 | **rankings**  | ranking switcher in the header (QS / THE / ARWU), methodology page           |
 | **dashboard** | faculty score, indicators vs benchmark, chart by department, recommendations |
-| **staff**     | list of faculty members with scores, KPI table, editing KPI values            |
+| **staff**     | virtualized table of faculty members, KPI editing, analytics, Excel export    |
 | **settings**  | light/dark theme, simulated network errors (React Context)                   |
 
 ## API
@@ -102,7 +115,7 @@ Inside a feature:
 Dependency rule: `app → features → shared`. Features never import each other. When one feature
 has to react to another, it listens to an event from `src/shared/lib/events.ts`.
 
-Diagrams: [docs/architecture.md](docs/architecture.md). Report: [docs/REPORT.md](docs/REPORT.md).
+Diagrams: [docs/architecture.md](docs/architecture.md). Assignment 1 report: [docs/REPORT.md](docs/REPORT.md).
 
 ## Demo scenario
 

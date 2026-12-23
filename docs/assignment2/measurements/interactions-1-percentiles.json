@@ -1,0 +1,75 @@
+{
+ "open": {
+  "renderMs": 244.2999999821186,
+  "commits": 7,
+  "eventMs": 24,
+  "components": 30074,
+  "top": {
+   "ScoreBar": 15006,
+   "StaffRow": 15000,
+   "AsyncView": 10,
+   "LinkWithRef": 6,
+   "Spinner": 6,
+   "NavLinkWithRef": 5
+  }
+ },
+ "select": {
+  "renderMs": 159.09999999403954,
+  "renderRange": [
+   155.49999998509884,
+   165.80000011622906
+  ],
+  "eventMs": 176,
+  "runs": 7,
+  "commits": 3,
+  "components": 30038,
+  "top": {
+   "ScoreBar": 15006,
+   "StaffRow": 15000,
+   "AsyncView": 6,
+   "StaffPage": 3,
+   "Button": 3,
+   "StaffFilters": 3
+  }
+ },
+ "type": {
+  "renderMs": 109.59999996423721,
+  "renderRange": [
+   101.90000006556511,
+   110.89999990165234
+  ],
+  "eventMs": 80,
+  "runs": 4,
+  "commits": 2,
+  "components": 20036,
+  "top": {
+   "ScoreBar": 10012,
+   "StaffRow": 10000,
+   "AsyncView": 4,
+   "StaffPage": 2,
+   "Button": 2,
+   "StaffFilters": 2
+  }
+ },
+ "sort": {
+  "renderMs": 60.09999990463257,
+  "renderRange": [
+   55.200000032782555,
+   63.900000140070915
+  ],
+  "eventMs": 600,
+  "runs": 9,
+  "commits": 1,
+  "components": 10018,
+  "top": {
+   "ScoreBar": 5006,
+   "StaffRow": 5000,
+   "AsyncView": 2,
+   "StaffPage": 1,
+   "Button": 1,
+   "StaffFilters": 1
+  }
+ },
+ "domNodes": 80172,
+ "heapMb": 65.18194961547852
+}

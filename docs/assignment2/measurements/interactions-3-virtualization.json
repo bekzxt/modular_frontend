@@ -1,0 +1,75 @@
+{
+ "open": {
+  "renderMs": 15.700000002980232,
+  "commits": 10,
+  "eventMs": 16,
+  "components": 138,
+  "top": {
+   "VirtualRow": 34,
+   "ScoreBar": 23,
+   "StaffRow2": 17,
+   "AsyncView": 8,
+   "LinkWithRef": 6,
+   "Spinner": 6
+  }
+ },
+ "select": {
+  "renderMs": 1.5000000149011612,
+  "renderRange": [
+   1.1000000089406967,
+   3.999999985098839
+  ],
+  "eventMs": 0,
+  "runs": 8,
+  "commits": 3,
+  "components": 65,
+  "top": {
+   "VirtualRow": 34,
+   "ScoreBar": 8,
+   "AsyncView": 4,
+   "MemberPanel": 3,
+   "Card": 3,
+   "StaffRow2": 2
+  }
+ },
+ "type": {
+  "renderMs": 5.4000000059604645,
+  "renderRange": [
+   3.699999988079071,
+   7
+  ],
+  "eventMs": 0,
+  "runs": 5,
+  "commits": 3,
+  "components": 46,
+  "top": {
+   "VirtualRow": 34,
+   "StaffTableSection": 2,
+   "Button": 2,
+   "StaffFilters": 2,
+   "AsyncView": 2,
+   "StaffStats": 2
+  }
+ },
+ "sort": {
+  "renderMs": 3.300000011920929,
+  "renderRange": [
+   2.9000000059604645,
+   4
+  ],
+  "eventMs": 0,
+  "runs": 9,
+  "commits": 1,
+  "components": 76,
+  "top": {
+   "VirtualRow": 34,
+   "StaffRow2": 17,
+   "ScoreBar": 17,
+   "StaffTableSection": 1,
+   "Button": 1,
+   "StaffFilters": 1
+  }
+ },
+ "domNodes": 462,
+ "heapMb": 9.13296890258789
+}

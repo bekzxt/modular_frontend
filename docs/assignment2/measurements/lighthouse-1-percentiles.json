@@ -1,0 +1,20 @@
+{
+ "login": {
+  "score": 100,
+  "fcp": 641,
+  "lcp": 645,
+  "tbt": 0,
+  "speedIndex": 641,
+  "transferKb": 461,
+  "unusedJsKb": 325
+ },
+ "staff": {
+  "score": 96,
+  "fcp": 641,
+  "lcp": 641,
+  "tbt": 135,
+  "speedIndex": 757,
+  "transferKb": 461,
+  "unusedJsKb": 316
+ }
+}
